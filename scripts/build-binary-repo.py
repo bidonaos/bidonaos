@@ -161,6 +161,8 @@ def main(argv: list[str] | None = None) -> int:
                         help="release verification key to copy into the repository")
     parser.add_argument("--preset", action="append", default=[],
                         help="limit repository to the closure of this preset (repeatable)")
+    parser.add_argument("--presets", type=Path, default=None,
+                        help="preset manifest directory (default: <repo>/presets or repository presets/)")
     parser.add_argument("--layout", choices=("packages", "flat"), default="packages",
                         help="package URL layout: packages/<file> (default) or flat <file> for release assets")
     parser.add_argument("--exclude-installed", type=Path, default=None,
@@ -178,6 +180,9 @@ def main(argv: list[str] | None = None) -> int:
         raise SystemExit(f"cache directory not found: {cache}")
     if not (repo / "core").is_dir():
         raise SystemExit(f"recipe repository not found: {repo}")
+    presets_dir = args.presets if args.presets is not None else (repo / "presets" if (repo / "presets").is_dir() else OS_ROOT / "presets")
+    if not presets_dir.is_dir():
+        raise SystemExit(f"preset directory not found: {presets_dir}")
 
     cache_files: dict[str, Path] = {}
     for path in sorted(cache.glob("*.tar.zst")):
@@ -229,7 +234,7 @@ def main(argv: list[str] | None = None) -> int:
         seen: set[str] = set()
         stack: list[str] = []
         for preset_name in args.preset:
-            stack.extend(parse_preset(preset_name, repo / "presets"))
+            stack.extend(parse_preset(preset_name, presets_dir))
         while stack:
             package = stack.pop()
             if package in seen:
