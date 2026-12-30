@@ -1,4 +1,4 @@
-|B| BidonaOS                                       https://github.com/Goshko812
+|B| BidonaOS                                       https://github.com/bidonaos
 ________________________________________________________________________________
 
 
@@ -11,9 +11,9 @@ tooling, and documentation. Package recipes and binary package releases live
 in the separate repositories:
 
 - Package recipes and per-package binary release assets:
-  https://github.com/Goshko812/bidonaos-packages
+  https://github.com/bidonaos/bidonaos-packages
 - Package manager:
-  https://github.com/Goshko812/bidonov
+  https://github.com/bidonaos/bidonov
 
 The `master` branch provides BidonaOS 1.0.0: one glibc/systemd base, a slim
 installer-only live ISO, and optional signed binary package repositories.
@@ -27,14 +27,14 @@ The `1.0.0` installer ISO is published from this repository:
 
 Binary package files are published individually (flat release assets, no
 preset tarballs) from
-https://github.com/Goshko812/bidonaos-packages/releases/tag/1.0.0, together
+https://github.com/bidonaos/bidonaos-packages/releases/tag/1.0.0, together
 with `index.json`, `index.json.asc`, `SHA256SUMS`, and `release-key.asc`. The
 installer can consume the release URL directly and downloads only the packages
 required for the selected preset. A single package can be downloaded directly,
 for example:
 
 ```sh
-curl -LO https://github.com/Goshko812/bidonaos-packages/releases/download/1.0.0/libxrandr@1.5.5-1.tar.zst
+curl -LO https://github.com/bidonaos/bidonaos-packages/releases/download/1.0.0/libxrandr@1.5.5-1.tar.zst
 ```
 
 The `1.0.0` release keeps the previously published `0.1.0`, `0.2.0`, and

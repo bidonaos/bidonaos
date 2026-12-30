@@ -99,7 +99,7 @@ The base bootstrap contains no package repositories. Clone the BidonaOS
 package repository to a writable location inside the chroot:
 
 ```sh
-git clone https://github.com/Goshko812/bidonaos-packages /root/bidonaos-packages
+git clone https://github.com/bidonaos/bidonaos-packages /root/bidonaos-packages
 ```
 
 The repository contains the `core`, `extra`, and `wayland` recipe directories.

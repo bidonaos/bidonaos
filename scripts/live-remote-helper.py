@@ -2,7 +2,7 @@
 """Temporary token-protected remote command helper for the BidonaOS live shell.
 
 Usage (on the live ThinkPad console):
-    curl -fsSL https://raw.githubusercontent.com/Goshko812/bidonaos/master/scripts/live-remote-helper.py \
+    curl -fsSL https://raw.githubusercontent.com/bidonaos/bidonaos/master/scripts/live-remote-helper.py \
       | python3 - 192.168.1.8 TOKEN
 
 The helper binds 0.0.0.0:8765, accepts only clients from ALLOWED_IP (or any if

@@ -200,4 +200,4 @@ if [ "$PATCH_ONLY" = 1 ]; then
     exit 0
 fi
 echo "Starting installation resume..."
-curl -fsSL https://raw.githubusercontent.com/Goshko812/bidonaos/master/scripts/resume-live-install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/bidonaos/bidonaos/master/scripts/resume-live-install.sh | sh

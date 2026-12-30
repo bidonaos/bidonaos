@@ -2,7 +2,7 @@
 """Outbound polling client for a temporary BidonaOS live-session command tunnel.
 
 Run on the ThinkPad live root shell:
-    curl -fsSL https://raw.githubusercontent.com/Goshko812/bidonaos/master/scripts/live-remote-client.py \
+    curl -fsSL https://raw.githubusercontent.com/bidonaos/bidonaos/master/scripts/live-remote-client.py \
       | python3 - 192.168.1.8 8766 TOKEN
 
 The client only connects outward to the given host/port, executes commands

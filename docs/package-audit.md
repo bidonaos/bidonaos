@@ -38,7 +38,7 @@ Outstanding question: `extra/ttf-croscore` still uses the final tarball (1.31.0)
 |---|---|---|---|---|---|---|
 | core | `baseinit` | 1.0.3 | 1.0.3 | Current (archived upstream) | https://github.com/kisslinux/init/tags | Latest tag is 1.0.3; no newer upstream release or tag exists. |
 | core | `baselayout` | 1 | n/a (BidonaOS local) | Custom | local files only | BidonaOS filesystem/layout and branding recipe; no external upstream release. |
-| core | `bidonov` | 5.5.28 | git master (recipe 5.5.28) | Rolling | https://github.com/Goshko812/bidonov | Rolling source tracks master; HEAD 11e99fc as of 2026-12-21; no upstream tags. |
+| core | `bidonov` | 5.5.28 | git master (recipe 5.5.28) | Rolling | https://github.com/bidonaos/bidonov | Rolling source tracks master; HEAD 11e99fc as of 2026-12-21; no upstream tags. |
 | core | `binutils` | 2.47 | 2.47 | Current | https://ftp.gnu.org/gnu/binutils/ | Latest GNU release tarball is 2.47. |
 | core | `bison` | 3.8.2 | 3.8.2 | Current | https://ftp.gnu.org/gnu/bison/ | Latest GNU release tarball is 3.8.2. |
 | core | `busybox` | 1.38.0 | 1.38.0 | Current | https://busybox.net/downloads/ | Latest busybox.net release tarball is 1.38.0. |

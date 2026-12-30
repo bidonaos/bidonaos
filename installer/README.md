@@ -70,7 +70,7 @@ The output contains `index.json`, `packages/*.tar.zst` (or flat
 individual assets to the `bidonaos-packages` GitHub release:
 
 ```text
-https://github.com/Goshko812/bidonaos-packages/releases/download/1.0.0
+https://github.com/bidonaos/bidonaos-packages/releases/download/1.0.0
 ```
 
 Enter that URL in the installer's binary-repository field; it downloads only
