@@ -2,37 +2,43 @@
 ________________________________________________________________________________
 
 
-BidonaOS Package Repository
+BidonaOS OS Repository
 ________________________________________________________________________________
 
-This repository contains the package recipes used to build BidonaOS. It is
-derived from an archived Linux distribution's package repository; upstream attribution
-and package-specific licenses are retained in the individual files.
+This repository contains the BidonaOS operating-system tooling: the TTY
+installer, live ISO builder, presets, bootstrap scripts, release/signing
+tooling, and documentation. Package recipes and binary package releases live
+in the separate repositories:
 
-The package manager is bidonov. Repository search paths are configured with
-BIDONOV_PATH.
+- Package recipes and per-package binary release assets:
+  https://github.com/Goshko812/bidonaos-packages
+- Package manager:
+  https://github.com/Goshko812/bidonov
 
-The `master` branch provides BidonaOS 1.0.0: one glibc/systemd base and a slim
-installer-only ISO with a TTY installer, `base`/`plasma` package presets, and
-optional signed binary package repositories for fast installation.
+The `master` branch provides BidonaOS 1.0.0: one glibc/systemd base, a slim
+installer-only live ISO, and optional signed binary package repositories.
 
-Release artifacts for `1.0.0`:
+The `1.0.0` installer ISO is published from this repository:
 
-- `bidonaos-1.0.0-installer-amd64.iso` (size `435 MiB`, SHA-256
-  `b24a8c30de4c5d007abd5d82a0b4c19607415e716129376160f7515a046b26de`)
-- `bidonaos-1.0.0-binary-repo-base.tar.zst` (size `287 MiB`, SHA-256
-  `013f838b66827beea32446ee862057924be8bee5c556d01d0bcbab526cd9b156`)
-- `bidonaos-1.0.0-binary-repo-plasma.tar.zst` (size `1.7 GiB`, SHA-256
-  `c190768c3fe5190f5c259c156c9d30489454da1a9c5f89f40eee3abf1f37a9ad`)
+- `bidonaos-1.0.0-installer-amd64.iso` (435 MiB, SHA-256
+  `d2c8080d009c6eebea9034d38ba1721ae37ebb37dd906ae6a689aebdf9d274a4`)
+- plus `.sha256` and `.asc`; the release verification key is
+  `signing/bidonaos-release-key.asc`.
 
-Each artifact is published with `.sha256` and `.asc` signatures made with the
-BidonaOS release key (`signing/bidonaos-release-key.asc`). The installer ISO
-contains the curated firmware tree, zstd-19 initramfs, the TUI installer, and
-the pinned recipe snapshot; the binary package repositories are optional
-separate downloads and are verified against the signed index before use.
+Binary package files are published individually (flat release assets, no
+preset tarballs) from
+https://github.com/Goshko812/bidonaos-packages/releases/tag/1.0.0, together
+with `index.json`, `index.json.asc`, `SHA256SUMS`, and `release-key.asc`. The
+installer can consume the release URL directly and downloads only the packages
+required for the selected preset. A single package can be downloaded directly,
+for example:
+
+```sh
+curl -LO https://github.com/Goshko812/bidonaos-packages/releases/download/1.0.0/libxrandr@1.5.5-1.tar.zst
+```
 
 The `1.0.0` release keeps the previously published `0.1.0`, `0.2.0`, and
-`0.3.0` tags and artifacts unchanged.
+`0.3.0` tags and artifacts in `bidonaos-packages` unchanged.
 
 See `docs/1.0.0-installation.md` for the installer and release pipeline,
 `docs/1.0.0-release-notes.md` for highlights and verification results,

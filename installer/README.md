@@ -64,12 +64,22 @@ python3 scripts/build-binary-repo.py \
   --sign-key <gpg-key-id>
 ```
 
-The output contains `index.json`, `packages/*.tar.zst`, per-file SHA-256
-digests, and `index.json.asc` when signed. Embed a local repository with
-`iso/build-iso.sh --binary-repo DIR` (or pass it through
-`scripts/build-release-iso.sh`), or point an installer at a hosted one with
-`--binary-repo-url https://example/bidonaos/packages` or
-`BIDONA_BINARY_REPO=https://...`. Add `--exclude-installed /path/to/seed-root`
+The output contains `index.json`, `packages/*.tar.zst` (or flat
+`*.tar.zst` files with `--layout flat`), per-file SHA-256 digests, and
+`index.json.asc` when signed. The 1.0.0 release uses a flat layout uploaded as
+individual assets to the `bidonaos-packages` GitHub release:
+
+```text
+https://github.com/Goshko812/bidonaos-packages/releases/download/1.0.0
+```
+
+Enter that URL in the installer's binary-repository field; it downloads only
+the package assets needed for the selected preset, and each asset is also
+individually addressable for single-package downloads. Embed a local
+directory repository with `iso/build-iso.sh --binary-repo DIR` (or pass it
+through `scripts/build-release-iso.sh`), or point an installer at a hosted
+packages-layout repository with `--binary-repo-url https://example/bidonaos/packages`
+or `BIDONA_BINARY_REPO=https://...`. Add `--exclude-installed /path/to/seed-root`
 when building a 1.0.0 release repository to skip packages already shipped in
 the live seed at the same version. If `index.json.asc` is present, the installer
 requires `gpg`, imports the repository's `release-key.asc`, and verifies the
