@@ -58,6 +58,7 @@ print-manager
 spectacle
 systemsettings
 union
+xdg-desktop-portal
 xdg-desktop-portal-kde
 
 flatpak
